@@ -114,6 +114,8 @@ See [this](https://github.com/lat9/sitemapxml/wiki/Uninstalling) Wiki article fo
 
 History
 --------------
+- v4.2.0-beta1 2026-12-1316 (lat9)
+  - Remove deprecated `.xsl` usage.
 - v4.1.0 2026-06-16 (lat9, highburyeye)
   - Don't include disabled pages that are part of a chapter.
   - Use `zen_config` to access database-configuration settings, preparation for zc300+.

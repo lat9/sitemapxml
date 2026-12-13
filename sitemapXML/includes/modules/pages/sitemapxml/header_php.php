@@ -48,11 +48,6 @@ $sitemapXML = new zen_SiteMapXML($inline, $rebuild, $genxml);
 
 $sitemapXML->setCheckURL($checkurl);
 
-$tpl_dir = $template->get_template_dir('gss.xsl', DIR_WS_TEMPLATE, $current_page_base, 'css');
-if (is_file($tpl_dir . '/gss.xsl')) {
-    $sitemapXML->setStylesheet($tpl_dir . '/gss.xsl');
-}
-
 $SiteMapXMLmodules = glob(DIR_WS_MODULES . 'pages/' . $current_page_base . '/sitemapxml_*.php');
 
 $pluginsFilesActive = explode(';', zen_config('SITEMAPXML_PLUGINS'));
