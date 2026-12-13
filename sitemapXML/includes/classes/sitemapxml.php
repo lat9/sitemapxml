@@ -44,7 +44,6 @@ class zen_SiteMapXML
     private bool $inline = false;
     private bool $rebuild = false;
     private bool $genxml = true;
-    private string $stylesheet = '';
     private string $base_url_index;
 
     private int $sitemapFileItems = 0;
@@ -422,11 +421,6 @@ class zen_SiteMapXML
         $this->checkurl = $checkurl;
     }
 
-    public function setStylesheet(string $stylesheet)
-    {
-        $this->stylesheet = $stylesheet;
-    }
-
     public function getLanguageParameter($language_id = 0, $lang_parm = 'language')
     {
         $code = '';
@@ -582,23 +576,16 @@ class zen_SiteMapXML
     protected function _SitemapXMLHeader(): string
     {
         $header = '<?xml version="1.0" encoding="UTF-8"?'.'>' . "\n";
-        $header .= ($this->stylesheet != '' ? '<?xml-stylesheet type="text/xsl" href="' . DIR_WS_CATALOG . $this->stylesheet . '"?'.'>' . "\n" : "");
         switch ($this->sitemapType) {
             case 'index':
-                $header .= '<sitemapindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"' . "\n";
-                $header .= '        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/siteindex.xsd"' . "\n";
-                $header .= '        xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+                $header .= '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
                 break;
             case 'video':
-                $header .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"' . "\n";
-                $header .= '        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">' . "\n";
+                $header .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">' . "\n";
                 break;
             case 'sitemap':
             default:
-                $header .= '<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"' . "\n";
-                $header .= '        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd"' . "\n";
-                $header .= '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"' . "\n";
-                $header .= '        xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+                $header .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
                 break;
         }
         $header .= '<!-- generator="Zen-Cart SitemapXML" ' . zen_config('SITEMAPXML_VERSION') . ' -->' . "\n";
