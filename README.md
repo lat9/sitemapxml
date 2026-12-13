@@ -116,6 +116,7 @@ History
 --------------
 - v4.2.0-beta1 2026-12-1316 (lat9)
   - Remove deprecated `.xsl` usage.
+  - Correct 'checkurl=yes' option fails on PHP 8+ with a PHP value error.
 - v4.1.0 2026-06-16 (lat9, highburyeye)
   - Don't include disabled pages that are part of a chapter.
   - Use `zen_config` to access database-configuration settings, preparation for zc300+.

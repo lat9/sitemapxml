@@ -10,7 +10,7 @@
  * @link http://www.sitemaps.org/
  * @version $Id: sitemapxml.php, v 3.9.7 highburyeye 02/05/2023
  *
- * Last updated: v4.1.0
+ * Last updated: v4.2.0
  */
 zen_define_default('TABLE_SITEMAPXML_TEMP', DB_PREFIX . 'sitemapxml_temp');
 zen_define_default('SITEMAPXML_MAX_ENTRIES', 5000);
@@ -647,7 +647,7 @@ class zen_SiteMapXML
                 CURLOPT_FOLLOWLOCATION => 0,
             ];
         }
-        $curl_options = array_merge($curl_options, $curl_page_options);
+        $curl_options = array_replace($curl_options, $curl_page_options);
         if (zen_config('CURL_PROXY_REQUIRED') === 'True') {
             $proxy_tunnel_flag = !(defined('CURL_PROXY_TUNNEL_FLAG') && strtoupper(CURL_PROXY_TUNNEL_FLAG) === 'FALSE');
             $curl_options[CURLOPT_HTTPPROXYTUNNEL] = $proxy_tunnel_flag;
