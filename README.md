@@ -1,7 +1,7 @@
 # SitemapXML
 
 ## Version
-#### v4.1.0 16.June.2026
+#### v4.2.0 14.December.2026
 
 ### Authors
 
@@ -18,11 +18,14 @@ This Script generates a Sitemap as described here:
 
 It can be downloaded from the Zen Cart Plugins repository here: https://www.zen-cart.com/downloads.php?do=file&id=367
 
-**Note**:  Version 3.9.9 and later require that the store have a `CHARSET` that specifies `utf-8` encoding and a database using a `DB_CHARSET` of either `utf8` or `utf8mb4`.
+**Notes**: 
+
+- Version 3.9.9 and later require that the store have a `CHARSET` that specifies `utf-8` encoding and a database using a `DB_CHARSET` of either `utf8` or `utf8mb4`.
+- Version 4.2.0 and later require that the site's `Start Security Token` not be an empty string and contain only valid characters.  Refer to the admin's *Sitemap XML* configuration settings for more information.
 
 Zen-Cart Versions Supported
 --------------
-1.5.8[a], 2.0.x, 2.1.0, v2.2.x
+1.5.8[a], 2.0.x, 2.1.0, v2.xx
 
 Support thread
 --------------
@@ -84,7 +87,7 @@ $_GET parameters:
     https://your_domain/index.php?main_page=sitemapxml&inline=yes ... and every time Google will receive a fresh sitemapindex.xml.
 - `genxml=no`. Don't generate xml-files.
 - `rebuild=yes`. Force rebuild all sitemap*.xml files.
-- `token=xxx`.  If the site uses a non-blank "Execution Token", that token must be included for the sitemaps to be generated.
+- `token=xxx`.  The site's configured `Start Security Token` **must be included** for the sitemaps to be generated. The configured value must be non-blank and contain only valid characters.
 
 Comments and suggestions are welcome.  If you need any more sitemaps (faq, news, etc) you may ask me, but I will do only if it matches with my interests.
 
@@ -114,9 +117,10 @@ See [this](https://github.com/lat9/sitemapxml/wiki/Uninstalling) Wiki article fo
 
 History
 --------------
-- v4.2.0-beta1 2026-12-1316 (lat9)
+- v4.2.0-beta2 2026-12-14 (lat9)
   - Remove deprecated `.xsl` usage.
-  - Correct 'checkurl=yes' option fails on PHP 8+ with a PHP value error.
+  - Correct 'checkurl=yes' option failure on PHP 8+ with a PHP value error.
+  - <span style="color: red; font-weight: bold;">Require a non-blank execution token with valid characters for sitemap generation.</span>
 - v4.1.0 2026-06-16 (lat9, highburyeye)
   - Don't include disabled pages that are part of a chapter.
   - Use `zen_config` to access database-configuration settings, preparation for zc300+.

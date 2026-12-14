@@ -12,6 +12,10 @@
  *
  * Last updated: v4.2.0
  */
+if (!defined('IS_ADMIN_FLAG')) {
+    die('Illegal access.');
+}
+
 zen_define_default('TABLE_SITEMAPXML_TEMP', DB_PREFIX . 'sitemapxml_temp');
 zen_define_default('SITEMAPXML_MAX_ENTRIES', 5000);
 zen_define_default('SITEMAPXML_MAX_SIZE', 10000000); // 10 485 760
@@ -20,6 +24,13 @@ zen_define_default('SITEMAPXML_CHECK_URL', 'false');
 
 class zen_SiteMapXML
 {
+    // -----
+    // Restriction comes from init_sanitize, since Sitemap XML uses
+    // $_GET['token'] which is sanitized for paypalwpp/paypaldp. These
+    // characters are in addition to a-zA-Z0-9.
+    //
+    const TOKEN_VALID_REGEX_CHARS = '_.-';
+
     private string $savepath;
     private string $savepathIndex;
     private string $sitemap;
@@ -277,7 +288,7 @@ class zen_SiteMapXML
         }
 
         if ($this->checkurl) {
-            if (!($info = $this->_curlExecute($loc, 'header')) || $info['http_code'] != 200) {
+            if (!($info = $this->_curlExecute($loc, 'header')) || (int)$info['http_code'] !== 200) {
                 return false;
             }
         }

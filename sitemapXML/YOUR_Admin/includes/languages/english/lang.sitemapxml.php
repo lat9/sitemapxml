@@ -2,7 +2,7 @@
 /**
  * Sitemap XML Feed
  *
- * Last updated: v4.1.0
+ * Last updated: v4.2.0
  *
  * @package Sitemap XML Feed
  * @copyright Copyright 2005-2016 Andrew Berezin eCommerce-Service.com
@@ -21,8 +21,10 @@ $define = [
     'TEXT_SITEMAPXML_INSTRUCTIONS_HEAD' => 'Create / update your site map(s)',
     'TEXT_SITEMAPXML_CHOOSE_PARAMETERS_REBUILD' => 'Rebuild all sitemap*.xml files!',
 
+    'ERROR_SITEMAPXML_TOKEN_INVALID_EMPTY' => 'The <code>Start Security Token</code> is an empty string; sitemaps cannot be created.',
     'ERROR_SITEMAPXML_TOKEN_INVALID_HDR' => 'Sitemaps cannot be created',
     'ERROR_SITEMAPXML_TOKEN_INVALID_MESSAGE' => 'The execution-token (%1$s) you supplied contains invalid characters.',
+    'ERROR_SITEMAPXML_TOKEN_INVALID_UPDATE' => ' Update the value in the <code>Sitemap XML</code> configuration settings to enable sitemap generation.',
 
     'WARNING_SITEMAPXML_FORCE_COOKIE_USE' => 'Search engines will not be able to crawl your sitemap until you change the configuration setting <samp>Sessions :: Force Cookie Use</samp> to <b>False</b>.',
 
