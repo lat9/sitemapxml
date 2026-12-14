@@ -11,7 +11,7 @@ if (!defined('IS_ADMIN_FLAG')) {
     die('Illegal Access');
 }
 
-define('SITEMAPXML_CURRENT_VERSION', '4.2.0-beta1');
+define('SITEMAPXML_CURRENT_VERSION', '4.2.0-beta2');
 
 // -----
 // Wait until an admin is logged in before seeing if any initialization steps need to be performed.
@@ -94,6 +94,19 @@ zen_define_default('SITEMAPXML_VERSION', '0.0.0');
 $db->Execute("UPDATE " . TABLE_CONFIGURATION . " SET configuration_key = 'SITEMAPXML_CHECK_DUPLICATES' WHERE configuration_key = 'SITEMAPXML_CHECK_DUBLICATES' LIMIT 1");
 
 // -----
+// Generate a random 16-character default 'execution token', to be applied **only on** first
+// installation.
+//
+require DIR_FS_CATALOG . DIR_WS_CLASSES . 'sitemapxml.php';
+
+$sitemap_token_chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789' . zen_SiteMapXML::TOKEN_VALID_REGEX_CHARS;
+$num_token_chars = strlen($sitemap_token_chars) - 1;
+$sitemap_execution_token = '';
+for ($i = 0; $i < 16; $i++) {
+    $sitemap_execution_token .= $sitemap_token_chars[random_int(0, $num_token_chars)];
+}
+
+// -----
 // Currently-supported configuration settings.
 //
 $install_configuration = [
@@ -142,10 +155,10 @@ $install_configuration = [
         'zen_cfg_select_option([\'date\', \'full\'],'
     ],
 
-    'SITEMAPXML_EXECUTION_TOKEN' =>[
+    'SITEMAPXML_EXECUTION_TOKEN' => [
         'Start Security Token',
-        '',
-        'Used to prevent a third-party not authorized start of the generator Sitemap XML. To avoid the creation of intentional excessive load on the server, DDoS-attacks.',
+        $sitemap_execution_token,
+        'Used to prevent a third-party not authorized start of the generator Sitemap XML, to avoid the creation of intentional excessive load on the server, DDoS-attacks.<br><br>Setting this value to an empty string will prevent the sitemap generation!<br><br>Valid characters are <code>0-9, a-z, A-Z and ' . zen_SiteMapXML::TOKEN_VALID_REGEX_CHARS . '</code>.',
         3,
         null,
         null
@@ -532,4 +545,4 @@ $db->Execute(
       WHERE configuration_key = 'SITEMAPXML_VERSION'
       LIMIT 1"
 );
-$messageStack->add('Sitemap XML v' . SITEMAPXML_CURRENT_VERSION . ' has been installed or updated.', 'success');
+$messageStack->add_session('Sitemap XML v' . SITEMAPXML_CURRENT_VERSION . ' has been installed or updated.', 'success');

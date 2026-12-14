@@ -11,7 +11,7 @@
  * @version $Id: sitemapxml.php, v 3.9.7 highburyeye 02/05/2023
  * @version $Id: sitemapxml.php, v 3.9.9 lat9 20230521
  * 
- * Last updated: v4.1.0
+ * Last updated: v4.2.0
  */
 require 'includes/application_top.php';
 
@@ -22,6 +22,7 @@ if ($action !== '') {
         case 'view_file':
         case 'truncate_file':
         case 'delete_file':
+            $_POST['file'] = (string)$_POST['file'];
             if (empty($_POST['file'])) {
                 zen_redirect(zen_href_link(FILENAME_SITEMAPXML));
             }
@@ -122,7 +123,21 @@ if (zen_config('SESSION_FORCE_COOKIE_USE') === 'True') {
             <div class="col-md-6">
                 <div class="col-md-12">
 <?php
-$token_value_ok = (zen_config('SITEMAPXML_EXECUTION_TOKEN') === '' || preg_match('/[^\/0-9a-zA-Z_.-]/', zen_config('SITEMAPXML_EXECUTION_TOKEN')) === 0);
+if (!class_exists('zen_SiteMapXML')) {
+    require DIR_FS_CATALOG . DIR_WS_CLASSES . 'sitemapxml.php';
+}
+
+
+// -----
+// Ensure that the configured execution-token value is set, contains all valid
+// characters and matches the supplied execution-token.
+//
+// If not, the sitemap won't be generated.
+//
+$token_value = zen_config('SITEMAPXML_EXECUTION_TOKEN', '');
+$token_value_len = mb_strlen($token_value);
+$token_valid_regex = 'a-zA-Z0-9' . zen_SiteMapXML::TOKEN_VALID_REGEX_CHARS;
+$token_value_ok = $token_value !== '' && preg_match('/[' . $token_valid_regex . ']{' . $token_value_len . '}/', $token_value) === 1;
 if ($token_value_ok === false) {
 ?>
                     <div class="panel panel-danger">
@@ -130,7 +145,12 @@ if ($token_value_ok === false) {
                             <h3><?= ERROR_SITEMAPXML_TOKEN_INVALID_HDR ?></h3>
                         </div>
                         <div class="panel-body">
-                            <p><?= sprintf(ERROR_SITEMAPXML_TOKEN_INVALID_MESSAGE, zen_output_string_protected(zen_config('SITEMAPXML_EXECUTION_TOKEN'))) ?></p>
+                            <p>
+                                <?= ($token_value === ''
+                                    ? ERROR_SITEMAPXML_TOKEN_INVALID_EMPTY
+                                    : sprintf(ERROR_SITEMAPXML_TOKEN_INVALID_MESSAGE, zen_output_string_protected(zen_config('SITEMAPXML_EXECUTION_TOKEN')))) .
+                                    ERROR_SITEMAPXML_TOKEN_INVALID_UPDATE ?>
+                            </p>
                         </div>
                     </div>
 <?php
@@ -383,7 +403,7 @@ if (zen_config('SITEMAPXML_EXECUTION_TOKEN') !== '') {
 
     <div class="smallText center">Copyright &copy; 2004-<?= date('Y') . ' eCommerce-Service' ?></div>
     <!-- footer //-->
-    <?php require(DIR_WS_INCLUDES . 'footer.php'); ?>
+    <?php require DIR_WS_INCLUDES . 'footer.php'; ?>
     <!-- footer_eof //-->
 </body>
 </html>
